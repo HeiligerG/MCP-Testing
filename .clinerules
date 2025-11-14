@@ -1,0 +1,128 @@
+# MCP-Testing Project Workflow Rules
+
+## 1. General Development Principles
+
+### Sequential Thinking Requirement
+- **Always use Sequential Thinking** for non-trivial tasks:
+  - Complex feature implementations
+  - Architectural changes
+  - Multi-step refactoring
+  - Bug investigations with multiple possible causes
+- **Process**: Call `sequential_thinking` tool first to create a numbered plan
+- **Implementation**: Execute steps from the plan systematically
+
+### Memory Bank Integration
+- **Active Memory Bank Usage**:
+  - Update relevant memory bank files after completing tasks
+  - Check `01-decisions.md` before making architectural changes
+  - Review `02-architecture.md` for context on existing structures
+  - Add completed tasks to `03-backlog.md` with dates
+  - Document learnings in `04-retrospective.md`
+- **Before Major Changes**: Load context from `00-overview.md`, `01-decisions.md`, and `02-architecture.md`
+
+## 2. Git Workflow & Branching Strategy
+
+### Branch Creation
+- **Always create feature branches** for new work:
+  - Features: `feat/<short-description>` (e.g., `feat/mcp-server-example`)
+  - Bugfixes: `fix/<short-description>` (e.g., `fix/memory-bank-sync`)
+  - Chores/Setup: `chore/<short-description>` (e.g., `chore/ci-pipeline`)
+- **Base Branch**: Always branch from `main` (or the current default branch)
+
+### Commit Standards
+- **Commit Only When**:
+  - Code builds/executes successfully
+  - Tests pass (when applicable)
+  - Logical unit of work is complete
+- **Commit Message Format** (Conventional Commits):
+  ```
+  <type>: <description>
+  
+  <optional body>
+  
+  <optional footer>
+  ```
+- **Types**: `feat`, `fix`, `chore`, `docs`, `style`, `refactor`, `test`, `perf`
+- **Examples**:
+  - `feat: add memory bank synchronization`
+  - `fix: resolve sequential thinking timeout`
+  - `chore: update project dependencies`
+
+### Pull Request Process
+- **PR Creation Criteria**:
+  - Feature is complete and tested
+  - Branch is rebased/merged with latest main
+  - Code is error-free and ready for review
+- **PR Description Must Include**:
+  - Goal/purpose of changes
+  - Key changes made
+  - Links to relevant memory bank entries
+  - Testing performed
+- **MCP Integration**: Use GitHub MCP server if available, otherwise prepare PR text manually
+
+## 3. MCP Tool Usage Guidelines
+
+### Sequential Thinking (`sequential-thinking`)
+- **When to Use**:
+  - Beginning of complex tasks for planning
+  - Before major refactoring
+  - Multi-step debugging sessions
+  - Architectural decision analysis
+- **Process**: Generate step-by-step plan, then execute
+
+### Memory Bank (`memory-bank`)
+- **Operations**:
+  - Read project context before starting work
+  - Write important decisions and architecture changes
+  - Update backlog with completed tasks
+  - Document retrospective insights
+- **File Structure**: Use `memory-bank/projects/mcp-testing/` consistently
+
+### Git Operations (`git`)
+- **Preferred Tool**: Use Git MCP server when available
+- **Fallback**: Use VS Code Git integration or CLI commands
+- **Common Operations**:
+  - `git_status` - Check current state
+  - `git_diff` - Review changes
+  - `git_add` - Stage files
+  - `git_commit` - Create commits
+  - `git_branch` - Manage branches
+  - `git_checkout` - Switch branches
+
+## 4. Quality Assurance
+
+### Code Quality
+- Ensure code is readable and maintainable
+- Follow existing patterns and conventions
+- Document complex logic with comments
+- Keep functions focused and single-purpose
+
+### Documentation Standards
+- Update memory bank as you work
+- Include examples in documentation
+- Keep decision rationale clear and accessible
+- Document known limitations and trade-offs
+
+### Testing Approach
+- Test MCP server integrations when making changes
+- Verify memory bank operations work correctly
+- Ensure sequential thinking plans are actionable
+- Validate Git workflows function as expected
+
+## 5. Project-Specific Rules
+
+### MCP Testing Focus
+- This project is for MCP server experimentation
+- Prioritize workflow validation and documentation
+- Create reproducible examples and patterns
+- Focus on integration testing between MCP tools
+
+### Memory Bank Configuration
+- Local memory bank structure is self-contained
+- If MEMORY_BANK_ROOT points elsewhere, note this in documentation
+- All project documentation lives in `memory-bank/projects/mcp-testing/`
+
+### Collaboration Ready
+- Structure supports multiple contributors
+- Clear branching and PR process enables code review
+- Documentation provides context for new team members
